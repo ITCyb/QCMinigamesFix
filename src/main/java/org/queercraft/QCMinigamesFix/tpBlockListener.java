@@ -32,14 +32,16 @@ public class tpBlockListener implements Listener {
         }
 
         Player target = Bukkit.getPlayerExact(args[1]);
+        Player sender = event.getPlayer();
 
         if (target == null) {
             return;
         }
 
         World targetWorld = target.getWorld();
+        World senderWorld = sender.getWorld();
 
-        if (plugin.getConfig().getStringList("restricted-worlds").contains(targetWorld.getName())) {
+        if (plugin.getConfig().getStringList("restricted-worlds").contains(targetWorld.getName()) && !senderWorld.getName().equals(targetWorld.getName())) {
             event.setCancelled(true);
             event.getPlayer().sendMessage(
                     ChatColor.translateAlternateColorCodes('&', "&cError: Player &e" + target.getName() + "&r&c is in a restricted world! You cannot issue teleport commands to them while they are in &e" + targetWorld.getName() + "&r&c!")
