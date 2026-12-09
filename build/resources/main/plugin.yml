@@ -1,0 +1,22 @@
+name: QCMinigamesFix
+description: A plugin to implement various fixes related to Blue Arcade on Queercraft
+prefix: QCMinigamesFix
+version: '1.0.1'
+
+main: org.queercraft.QCMinigamesFix.QCMinigamesFix
+api-version: '1.21.11'
+load: STARTUP
+
+authors: [ colserra ]
+website: queercraft.net
+
+commands:
+  qcmf:
+    description: Manage QCMinigamesFix at runtime.
+    usage: /<command> <reload|enable|disable|status>
+    permission: qcminigamesfix.admin
+
+permissions:
+  qcminigamesfix.admin:
+    description: Allows managing QCMinigamesFix settings.
+    default: op
